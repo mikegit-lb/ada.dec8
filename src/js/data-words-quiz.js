@@ -12,55 +12,61 @@
     // ── PK XD & Games (6) ──
     {
       id: 'avatar', word: 'avatar', category: 'pkxd', emoji: '🧑‍🎤',
-      artKind: 'avatar', accentColor: '#7c5cff', phonetic: '/ˈæv.ə.tɑːr/',
+      artKind: 'avatar', accentColor: '#7c5cff', phonetic: '/ˈæv.ə.tɑːr/', sayIt: 'AV-uh-tar',
       syllables: ['av', 'a', 'tar'], missingLetterIndex: 2,
       definition: 'Your cute game character.',
       example: 'My PK XD avatar has pink hair!',
+      sentenceFrame: 'My PK XD avatar has ___!',
       speakText: 'avatar. My PK XD avatar has pink hair!',
       teacherPrompt: 'Ask her: What color is your avatar hair in PK XD?'
     },
     {
       id: 'island', word: 'island', category: 'pkxd', emoji: '🏝️',
-      artKind: 'island', accentColor: '#18b8a8', phonetic: '/ˈaɪ.lənd/',
+      artKind: 'island', accentColor: '#18b8a8', phonetic: '/ˈaɪ.lənd/', sayIt: 'EYE-land',
       syllables: ['is', 'land'], missingLetterIndex: 1,
       definition: 'Land with water all around it.',
       example: 'We play on a sunny game island.',
+      sentenceFrame: 'On my magic island, there is ___!',
       speakText: 'island. We play on a sunny game island.',
       teacherPrompt: 'Ask her: What do you want on your magic island?'
     },
     {
       id: 'house', word: 'house', category: 'pkxd', emoji: '🏡',
-      artKind: 'house', accentColor: '#ff5ca8', phonetic: '/haʊs/',
+      artKind: 'house', accentColor: '#ff5ca8', phonetic: '/haʊs/', sayIt: 'HOWSS',
       syllables: ['house'], missingLetterIndex: 2,
       definition: 'A home where you live and decorate.',
       example: 'My dream house has a big purple bed.',
+      sentenceFrame: 'My dream house has a ___!',
       speakText: 'house. My dream house has a big purple bed.',
       teacherPrompt: 'Ask her: What is in your PK XD house?'
     },
     {
       id: 'coins', word: 'coins', category: 'pkxd', emoji: '🪙',
-      artKind: 'coins', accentColor: '#f59e0b', phonetic: '/kɔɪnz/',
+      artKind: 'coins', accentColor: '#f59e0b', phonetic: '/kɔɪnz/', sayIt: 'KOYNZ',
       syllables: ['coins'], missingLetterIndex: 2,
       definition: 'Shiny game money you win.',
       example: 'I win gold coins in the mini-game.',
+      sentenceFrame: 'I buy ___ with my coins!',
       speakText: 'coins. I win gold coins in the mini-game.',
       teacherPrompt: 'Ask her: What do you buy with coins in PK XD?'
     },
     {
       id: 'wings', word: 'wings', category: 'pkxd', emoji: '🪽',
-      artKind: 'wings', accentColor: '#38bdf8', phonetic: '/wɪŋz/',
+      artKind: 'wings', accentColor: '#38bdf8', phonetic: '/wɪŋz/', sayIt: 'WINGZ',
       syllables: ['wings'], missingLetterIndex: 1,
       definition: 'Magic feathers that help you fly.',
       example: 'She wears rainbow wings in the plaza.',
+      sentenceFrame: 'I want ___ wings to fly!',
       speakText: 'wings. She wears rainbow wings in the plaza.',
       teacherPrompt: 'Ask her: If you had wings, where would you fly?'
     },
     {
       id: 'race', word: 'race', category: 'pkxd', emoji: '🏁',
-      artKind: 'race', accentColor: '#ef4444', phonetic: '/reɪs/',
+      artKind: 'race', accentColor: '#ef4444', phonetic: '/reɪs/', sayIt: 'RAYSS',
       syllables: ['race'], missingLetterIndex: 1,
       definition: 'A fast game to see who finishes first.',
       example: 'Crazy Run is a super fun race!',
+      sentenceFrame: 'I am ___ in the Crazy Run race!',
       speakText: 'race. Crazy Run is a super fun race!',
       teacherPrompt: 'Ask her: Do you like Crazy Run or Pet Parade more?'
     },
@@ -68,55 +74,61 @@
     // ── Me & My Dreams (6) ──
     {
       id: 'dream', word: 'dream', category: 'aboutme', emoji: '💭',
-      artKind: 'dream', accentColor: '#8b5cf6', phonetic: '/driːm/',
+      artKind: 'dream', accentColor: '#8b5cf6', phonetic: '/driːm/', sayIt: 'DREEM',
       syllables: ['dream'], missingLetterIndex: 2,
       definition: 'Something wonderful you want to do one day.',
       example: 'My big dream is to travel the world.',
+      sentenceFrame: 'My big dream is to ___!',
       speakText: 'dream. My big dream is to travel the world.',
       teacherPrompt: 'Ask her: Tell me one big dream you have!'
     },
     {
       id: 'kind', word: 'kind', category: 'aboutme', emoji: '💖',
-      artKind: 'kind', accentColor: '#ec4899', phonetic: '/kaɪnd/',
+      artKind: 'kind', accentColor: '#ec4899', phonetic: '/kaɪnd/', sayIt: 'KYND',
       syllables: ['kind'], missingLetterIndex: 1,
       definition: 'Sweet, friendly, and helpful to others.',
       example: 'A kind friend shares and helps.',
+      sentenceFrame: 'I am kind when I ___!',
       speakText: 'kind. A kind friend shares and helps.',
       teacherPrompt: 'Ask her: Who is a kind person in your life?'
     },
     {
       id: 'brave', word: 'brave', category: 'aboutme', emoji: '🦁',
-      artKind: 'brave', accentColor: '#f97316', phonetic: '/breɪv/',
+      artKind: 'brave', accentColor: '#f97316', phonetic: '/breɪv/', sayIt: 'BRAYV',
       syllables: ['brave'], missingLetterIndex: 2,
       definition: 'Ready to try even when something feels hard.',
       example: 'I am brave when I speak English!',
+      sentenceFrame: 'I am brave because I ___!',
       speakText: 'brave. I am brave when I speak English!',
       teacherPrompt: 'Tell her: Trying new English words makes you super brave!'
     },
     {
       id: 'funny', word: 'funny', category: 'aboutme', emoji: '😄',
-      artKind: 'funny', accentColor: '#eab308', phonetic: '/ˈfʌn.i/',
+      artKind: 'funny', accentColor: '#eab308', phonetic: '/ˈfʌn.i/', sayIt: 'FUH-nee',
       syllables: ['fun', 'ny'], missingLetterIndex: 2,
       definition: 'Makes people laugh and smile.',
       example: 'My friend tells funny jokes.',
+      sentenceFrame: '___ is super funny!',
       speakText: 'funny. My friend tells funny jokes.',
       teacherPrompt: 'Ask her: What makes you laugh a lot?'
     },
     {
       id: 'artist', word: 'artist', category: 'aboutme', emoji: '🎨',
-      artKind: 'artist', accentColor: '#a855f7', phonetic: '/ˈɑːr.tɪst/',
+      artKind: 'artist', accentColor: '#a855f7', phonetic: '/ˈɑːr.tɪst/', sayIt: 'AR-tist',
       syllables: ['ar', 'tist'], missingLetterIndex: 2,
       definition: 'A person who draws, paints, or creates.',
       example: 'She is a creative young artist.',
+      sentenceFrame: 'Like an artist, I love to draw ___!',
       speakText: 'artist. She is a creative young artist.',
       teacherPrompt: 'Ask her: What do you like to draw or paint?'
     },
     {
       id: 'music', word: 'music', category: 'aboutme', emoji: '🎵',
-      artKind: 'music', accentColor: '#06b6d4', phonetic: '/ˈmjuː.zɪk/',
+      artKind: 'music', accentColor: '#06b6d4', phonetic: '/ˈmjuː.zɪk/', sayIt: 'MYOO-zik',
       syllables: ['mu', 'sic'], missingLetterIndex: 2,
       definition: 'Songs and sounds you listen to and dance to.',
       example: 'I listen to happy pop music.',
+      sentenceFrame: 'I love listening to ___ music!',
       speakText: 'music. I listen to happy pop music.',
       teacherPrompt: 'Ask her: What is your favorite song right now?'
     },
@@ -124,55 +136,61 @@
     // ── Cute Pets & Yummy Food (6) ──
     {
       id: 'kitten', word: 'kitten', category: 'petsfood', emoji: '🐱',
-      artKind: 'kitten', accentColor: '#fb7185', phonetic: '/ˈkɪt.ən/',
+      artKind: 'kitten', accentColor: '#fb7185', phonetic: '/ˈkɪt.ən/', sayIt: 'KIH-ten',
       syllables: ['kit', 'ten'], missingLetterIndex: 2,
       definition: 'A tiny, soft baby cat.',
       example: 'The white kitten loves to play.',
+      sentenceFrame: 'My cute kitten is named ___!',
       speakText: 'kitten. The white kitten loves to play.',
       teacherPrompt: 'Ask her: What name would you give a baby kitten?'
     },
     {
       id: 'puppy', word: 'puppy', category: 'petsfood', emoji: '🐶',
-      artKind: 'puppy', accentColor: '#f59e0b', phonetic: '/ˈpʌp.i/',
+      artKind: 'puppy', accentColor: '#f59e0b', phonetic: '/ˈpʌp.i/', sayIt: 'PUH-pee',
       syllables: ['pup', 'py'], missingLetterIndex: 2,
       definition: 'A cute baby dog.',
       example: 'My puppy jumps when it sees me.',
+      sentenceFrame: 'The playful puppy likes to ___!',
       speakText: 'puppy. My puppy jumps when it sees me.',
       teacherPrompt: 'Ask her: Do you prefer a kitten or a puppy?'
     },
     {
       id: 'rabbit', word: 'rabbit', category: 'petsfood', emoji: '🐰',
-      artKind: 'rabbit', accentColor: '#c084fc', phonetic: '/ˈræb.ɪt/',
+      artKind: 'rabbit', accentColor: '#c084fc', phonetic: '/ˈræb.ɪt/', sayIt: 'RAB-it',
       syllables: ['rab', 'bit'], missingLetterIndex: 3,
       definition: 'A fluffy animal with long ears.',
       example: 'The little rabbit hops on the grass.',
+      sentenceFrame: 'The fluffy rabbit is ___!',
       speakText: 'rabbit. The little rabbit hops on the grass.',
       teacherPrompt: 'Ask her: What color rabbit is the cutest?'
     },
     {
       id: 'pizza', word: 'pizza', category: 'petsfood', emoji: '🍕',
-      artKind: 'pizza', accentColor: '#f97316', phonetic: '/ˈpiːt.sə/',
+      artKind: 'pizza', accentColor: '#f97316', phonetic: '/ˈpiːt.sə/', sayIt: 'PEET-suh',
       syllables: ['piz', 'za'], missingLetterIndex: 2,
       definition: 'Warm round bread with cheese on top.',
       example: 'I deliver pizza in PK XD!',
+      sentenceFrame: 'I like pizza with ___ on top!',
       speakText: 'pizza. I deliver pizza in PK XD!',
       teacherPrompt: 'Ask her: What is your favorite pizza topping?'
     },
     {
       id: 'apple', word: 'apple', category: 'petsfood', emoji: '🍎',
-      artKind: 'apple', accentColor: '#ef4444', phonetic: '/ˈæp.əl/',
+      artKind: 'apple', accentColor: '#ef4444', phonetic: '/ˈæp.əl/', sayIt: 'AP-uhl',
       syllables: ['ap', 'ple'], missingLetterIndex: 2,
       definition: 'A sweet, crunchy red or green fruit.',
       example: 'I eat a fresh red apple at school.',
+      sentenceFrame: 'I like ___ apples best!',
       speakText: 'apple. I eat a fresh red apple at school.',
       teacherPrompt: 'Ask her: Do you like red apples or green apples?'
     },
     {
       id: 'banana', word: 'banana', category: 'petsfood', emoji: '🍌',
-      artKind: 'banana', accentColor: '#eab308', phonetic: '/bəˈnæn.ə/',
+      artKind: 'banana', accentColor: '#eab308', phonetic: '/bəˈnæn.ə/', sayIt: 'buh-NA-nuh',
       syllables: ['ba', 'na', 'na'], missingLetterIndex: 3,
       definition: 'A long yellow fruit you peel.',
       example: 'A sweet banana is a great snack.',
+      sentenceFrame: 'My favorite fruit is ___!',
       speakText: 'banana. A sweet banana is a great snack.',
       teacherPrompt: 'Ask her: What is your favorite fruit?'
     },
@@ -180,55 +198,61 @@
     // ── Actions & Fun (6) ──
     {
       id: 'dance', word: 'dance', category: 'actions', emoji: '💃',
-      artKind: 'dance', accentColor: '#ec4899', phonetic: '/dæns/',
+      artKind: 'dance', accentColor: '#ec4899', phonetic: '/dæns/', sayIt: 'DANSS',
       syllables: ['dance'], missingLetterIndex: 2,
       definition: 'Move your body to music.',
       example: 'My friends and I dance at the party!',
+      sentenceFrame: 'I love to dance when ___!',
       speakText: 'dance. My friends and I dance at the party!',
       teacherPrompt: 'Ask her: Does your PK XD avatar have a favorite dance?'
     },
     {
       id: 'draw', word: 'draw', category: 'actions', emoji: '✏️',
-      artKind: 'draw', accentColor: '#6366f1', phonetic: '/drɔː/',
+      artKind: 'draw', accentColor: '#6366f1', phonetic: '/drɔː/', sayIt: 'DRAW',
       syllables: ['draw'], missingLetterIndex: 2,
       definition: 'Make a picture with a pencil or pen.',
       example: 'I like to draw stars and cute cats.',
+      sentenceFrame: 'I like to draw ___!',
       speakText: 'draw. I like to draw stars and cute cats.',
       teacherPrompt: 'Ask her: Can you name one thing you love to draw?'
     },
     {
       id: 'smile', word: 'smile', category: 'actions', emoji: '😊',
-      artKind: 'smile', accentColor: '#f59e0b', phonetic: '/smaɪl/',
+      artKind: 'smile', accentColor: '#f59e0b', phonetic: '/smaɪl/', sayIt: 'SMYLE',
       syllables: ['smile'], missingLetterIndex: 2,
       definition: 'Make a happy face.',
       example: 'I smile when my pet egg hatches!',
+      sentenceFrame: 'I have a big smile when ___!',
       speakText: 'smile. I smile when my pet egg hatches!',
       teacherPrompt: 'Ask her: What makes you smile every day?'
     },
     {
       id: 'jump', word: 'jump', category: 'actions', emoji: '🦘',
-      artKind: 'jump', accentColor: '#10b981', phonetic: '/dʒʌmp/',
+      artKind: 'jump', accentColor: '#10b981', phonetic: '/dʒʌmp/', sayIt: 'JUMP',
       syllables: ['jump'], missingLetterIndex: 1,
       definition: 'Push up off the floor into the air.',
       example: 'I jump high over the blue blocks.',
+      sentenceFrame: 'I can jump over ___!',
       speakText: 'jump. I jump high over the blue blocks.',
       teacherPrompt: 'Ask her: Can you jump high in Crazy Run?'
     },
     {
       id: 'read', word: 'read', category: 'actions', emoji: '📖',
-      artKind: 'read', accentColor: '#3b82f6', phonetic: '/riːd/',
+      artKind: 'read', accentColor: '#3b82f6', phonetic: '/riːd/', sayIt: 'REED',
       syllables: ['read'], missingLetterIndex: 1,
       definition: 'Look at words in a story and understand them.',
       example: 'We read a fun story together.',
+      sentenceFrame: 'I like to read stories about ___!',
       speakText: 'read. We read a fun story together.',
       teacherPrompt: 'Ask her: What kind of stories do you like to read?'
     },
     {
       id: 'swim', word: 'swim', category: 'actions', emoji: '🏊‍♀️',
-      artKind: 'swim', accentColor: '#06b6d4', phonetic: '/swɪm/',
+      artKind: 'swim', accentColor: '#06b6d4', phonetic: '/swɪm/', sayIt: 'SWIM',
       syllables: ['swim'], missingLetterIndex: 2,
       definition: 'Move through water in a pool or sea.',
       example: 'I swim in the sunny blue pool.',
+      sentenceFrame: 'I like to swim in ___!',
       speakText: 'swim. I swim in the sunny blue pool.',
       teacherPrompt: 'Ask her: Do you like swimming in a pool or the sea?'
     }

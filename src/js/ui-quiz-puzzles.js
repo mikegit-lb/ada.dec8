@@ -49,6 +49,18 @@
       header.appendChild(restartBtn);
       container.appendChild(header);
 
+      if (visuals && typeof visuals.renderPkxdCharacterSvg === 'function') {
+        const helper = el(doc, 'div', { className: 'pkxd-helper-banner' });
+        const helperAva = el(doc, 'div', { className: 'pkxd-helper-avatar' });
+        helperAva.innerHTML = visuals.renderPkxdCharacterSvg('botxd', 62);
+        helper.appendChild(helperAva);
+        const helperTxt = el(doc, 'div');
+        helperTxt.appendChild(el(doc, 'span', { className: 'pkxd-helper-name' }, '🤖 Bot-XD · Plaza Quiz Guide'));
+        helperTxt.appendChild(el(doc, 'p', { className: 'pkxd-helper-line' }, 'Beep boop! Ready for 20 fun PK XD & All About You questions? Use 50/50 Hint anytime!'));
+        helper.appendChild(helperTxt);
+        container.appendChild(helper);
+      }
+
       // 1-20 jump strip
       const strip = el(doc, 'div', { className: 'jump-strip', 'aria-label': 'Jump to question' });
       data.QUESTIONS.forEach((q, idx) => {
@@ -239,6 +251,7 @@
 
     function onKeyDown(ev) {
       if (container.hidden) return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       if (!scrambleState || scrambleState.solved) return;
       const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea') return;
@@ -316,6 +329,18 @@
       ));
       header.appendChild(titleBox);
       container.appendChild(header);
+
+      if (deps.visuals && typeof deps.visuals.renderPkxdCharacterSvg === 'function') {
+        const helper = el(doc, 'div', { className: 'pkxd-helper-banner' });
+        const helperAva = el(doc, 'div', { className: 'pkxd-helper-avatar' });
+        helperAva.innerHTML = deps.visuals.renderPkxdCharacterSvg('builder', 62);
+        helper.appendChild(helperAva);
+        const helperTxt = el(doc, 'div');
+        helperTxt.appendChild(el(doc, 'span', { className: 'pkxd-helper-name' }, '🧢 Sunny Builder · Puzzle Helper'));
+        helperTxt.appendChild(el(doc, 'p', { className: 'pkxd-helper-line' }, 'Crack 20 fun Scrambles, Riddles & Odd-One-Out brain teasers to win shiny stars! 🌼'));
+        helper.appendChild(helperTxt);
+        container.appendChild(helper);
+      }
 
       // Type filter pills
       const fBar = el(doc, 'div', { className: 'pill-bar' });

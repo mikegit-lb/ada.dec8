@@ -171,12 +171,52 @@
     }
   ];
 
+  const GRAMMAR_GUIDES = {
+    balloon: {
+      title: '🎈 Mini Lesson: am / is / are',
+      summary: 'Match the person to the right magic "be" verb!',
+      rules: [
+        { pill: 'I → am', example: 'I am happy! / I am brave!' },
+        { pill: 'He / She / It (1) → is', example: 'PK XD is fun! My avatar is cool!' },
+        { pill: 'We / You / They (2+) → are', example: 'My kittens are fluffy! We are friends!' }
+      ]
+    },
+    sorter: {
+      title: '🎒 Mini Lesson: a / an / some',
+      summary: 'Listen to the VERY FIRST sound of the next word!',
+      rules: [
+        { pill: 'a + consonant', example: 'a puppy, a red apple, a pink house' },
+        { pill: 'an + vowel (a, e, i, o, u)', example: 'an avatar, an island, an apple' },
+        { pill: 'some + many or food', example: 'some gold coins, some pizza, some music' }
+      ]
+    },
+    blocks: {
+      title: '🧱 Mini Lesson: English Word Order',
+      summary: 'Build sentences like Lego blocks: WHO → ACTION → WHAT!',
+      rules: [
+        { pill: '1. WHO (Subject)', example: 'I / She / My dream / The cute puppy' },
+        { pill: '2. ACTION (Verb)', example: 'like / am / is / can jump / has' },
+        { pill: '3. WHAT (Rest)', example: 'playing PK XD! / brave and kind.' }
+      ]
+    },
+    fixer: {
+      title: '🔍 Mini Lesson: He/She + s & Common Fixes',
+      summary: 'Watch out for Mochi\'s favorite silly traps!',
+      rules: [
+        { pill: 'He / She + verb-s', example: 'I like → She likes! / I have → He has!' },
+        { pill: 'I + am (never "I is")', example: 'I am happy today!' },
+        { pill: 'an + vowel word', example: 'an apple (not "a apple"!)' }
+      ]
+    }
+  };
+
   function getGrammarByGame(game) {
     if (!game || game === 'all') return GRAMMAR_ITEMS.slice();
     return GRAMMAR_ITEMS.filter(item => item.game === game);
   }
 
   const exported = {
+    GRAMMAR_GUIDES,
     GRAMMAR_ITEMS,
     getGrammarByGame
   };

@@ -65,8 +65,8 @@
     {
       id: 'pz10', type: 'riddle', emoji: '🏡',
       riddle: 'You can paint my walls purple, add a cozy bed, and invite friends inside. What am I?',
-      choices: ['A banana', 'A dream house', 'A race', 'A pencil'],
-      answerIndex: 1,
+      choices: ['A banana', 'A race', 'A dream house', 'A pencil'],
+      answerIndex: 2,
       explanation: 'You decorate rooms inside a dream house!',
       hintText: 'People and pets live inside it!',
       teacherPrompt: 'Ask her: What room would you build first in your dream house?'
@@ -74,8 +74,8 @@
     {
       id: 'pz11', type: 'riddle', emoji: '🪙',
       riddle: 'I am round, gold, and shiny. You win me in Crazy Run to buy cool items!',
-      choices: ['Coins', 'Clouds', 'Books', 'Socks'],
-      answerIndex: 0,
+      choices: ['Clouds', 'Books', 'Socks', 'Coins'],
+      answerIndex: 3,
       hintText: 'You collect me to shop in the PK XD Plaza!',
       explanation: 'Coins are the shiny money you win in games!',
       teacherPrompt: 'Ask her: Count to ten like you are counting gold coins!'
@@ -83,8 +83,8 @@
     {
       id: 'pz12', type: 'riddle', emoji: '🎨',
       riddle: 'I hold pencils, brushes, and bright colors. I love to make pretty pictures. Who am I?',
-      choices: ['An artist', 'A turtle', 'A pizza', 'An island'],
-      answerIndex: 0,
+      choices: ['A turtle', 'An artist', 'A pizza', 'An island'],
+      answerIndex: 1,
       hintText: 'The word starts with "art"!',
       explanation: 'A person who makes art is an artist!',
       teacherPrompt: 'Ask her: What is the best picture you ever drew?'
@@ -92,8 +92,8 @@
     {
       id: 'pz13', type: 'riddle', emoji: '🎵',
       riddle: 'You cannot see me, but you can hear me with headphones and dance to me!',
-      choices: ['A chair', 'Music', 'An apple', 'A rabbit'],
-      answerIndex: 1,
+      choices: ['A chair', 'An apple', 'Music', 'A rabbit'],
+      answerIndex: 2,
       hintText: 'Pop stars sing it!',
       explanation: 'You listen and dance to music!',
       teacherPrompt: 'Ask her: Who is a singer or band you like?'
@@ -114,11 +114,11 @@
       prompt: 'Tap the ONE picture that does NOT belong in this group!',
       items: [
         { emoji: '🐱', label: 'kitten' },
+        { emoji: '🍕', label: 'pizza' },
         { emoji: '🐶', label: 'puppy' },
-        { emoji: '🐰', label: 'rabbit' },
-        { emoji: '🍕', label: 'pizza' }
+        { emoji: '🐰', label: 'rabbit' }
       ],
-      oddIndex: 3,
+      oddIndex: 1,
       hintText: 'Three of these are cute pets, and one is food!',
       reason: 'Pizza is yummy food! Kitten, puppy, and rabbit are cute pets.',
       teacherPrompt: 'Ask her to say: "Pizza is food, not a pet!"'
@@ -129,10 +129,10 @@
       items: [
         { emoji: '💃', label: 'dance' },
         { emoji: '🦘', label: 'jump' },
-        { emoji: '🏊‍♀️', label: 'swim' },
-        { emoji: '🍎', label: 'apple' }
+        { emoji: '🍎', label: 'apple' },
+        { emoji: '🏊‍♀️', label: 'swim' }
       ],
-      oddIndex: 3,
+      oddIndex: 2,
       hintText: 'Three are things you DO with your body!',
       reason: 'Apple is a fruit! Dance, jump, and swim are action verbs.',
       teacherPrompt: 'Ask her: Which action is your favorite — dance, jump, or swim?'
@@ -141,12 +141,12 @@
       id: 'pz17', type: 'oddone',
       prompt: 'Find the ONE word that is NOT a personality trait!',
       items: [
+        { emoji: '🏝️', label: 'island' },
         { emoji: '💖', label: 'kind' },
         { emoji: '🦁', label: 'brave' },
-        { emoji: '😄', label: 'funny' },
-        { emoji: '🏝️', label: 'island' }
+        { emoji: '😄', label: 'funny' }
       ],
-      oddIndex: 3,
+      oddIndex: 0,
       hintText: 'Three words describe what kind of person you are!',
       reason: 'Island is a place! Kind, brave, and funny describe a person.',
       teacherPrompt: 'Ask her: Pick one of the three words that describes you!'
@@ -170,11 +170,11 @@
       prompt: 'Find the ONE item that does NOT fit with making art & stories!',
       items: [
         { emoji: '✏️', label: 'draw' },
+        { emoji: '🪙', label: 'coins' },
         { emoji: '🎨', label: 'artist' },
-        { emoji: '📖', label: 'read' },
-        { emoji: '🪙', label: 'coins' }
+        { emoji: '📖', label: 'read' }
       ],
-      oddIndex: 3,
+      oddIndex: 1,
       hintText: 'One of these is shiny game money!',
       reason: 'Coins are game money! Draw, artist, and read are about art and books.',
       teacherPrompt: 'Ask her: Do you like drawing pictures or reading stories more?'
@@ -185,10 +185,10 @@
       items: [
         { emoji: '🧑‍🎤', label: 'avatar' },
         { emoji: '🏁', label: 'race' },
-        { emoji: '🏡', label: 'dream house' },
-        { emoji: '🍌', label: 'banana peel' }
+        { emoji: '🍌', label: 'banana peel' },
+        { emoji: '🏡', label: 'dream house' }
       ],
-      oddIndex: 3,
+      oddIndex: 2,
       hintText: 'Look for the silly yellow fruit!',
       reason: 'Banana peel is silly fruit! Avatar, race, and dream house are PK XD adventures.',
       teacherPrompt: 'Ask her: What is the funniest thing that happened to you in PK XD?'
@@ -201,6 +201,12 @@
       title: 'Crazy Run Day in PK XD',
       sceneKind: 'crazyrun',
       themeColor: '#7c5cff',
+      keyWords: [
+        { word: 'sneakers', emoji: '👟', meaning: 'comfy running shoes' },
+        { word: 'wings', emoji: '🪽', meaning: 'feathers that fly' },
+        { word: 'jumps over', emoji: '🦘', meaning: 'leaps above something' },
+        { word: 'fifty coins', emoji: '🪙', meaning: '50 shiny gold coins' }
+      ],
       sentences: [
         'Today is Saturday, and Maya logs into PK XD on her tablet.',
         'Her avatar wears shiny pink sneakers and blue wings.',
@@ -251,6 +257,12 @@
       title: 'Hatching a Secret Pet Pod',
       sceneKind: 'petpod',
       themeColor: '#ff5ca8',
+      keyWords: [
+        { word: 'plaza', emoji: '🌸', meaning: 'the sunny town square' },
+        { word: 'sparkly', emoji: '✨', meaning: 'bright and shiny' },
+        { word: 'soft music', emoji: '🎵', meaning: 'gentle, quiet songs' },
+        { word: 'hatches', emoji: '🥚', meaning: 'opens up from an egg' }
+      ],
       sentences: [
         'Lina visits the cute Pet Shop in the sunny plaza.',
         'She buys a sparkly purple Pet Pod with her saved coins.',
@@ -301,6 +313,12 @@
       title: 'A Star Story All About Me!',
       sceneKind: 'aboutme',
       themeColor: '#18b8a8',
+      keyWords: [
+        { word: 'special', emoji: '🌟', meaning: 'wonderful and unique' },
+        { word: 'after school', emoji: '🎒', meaning: 'when school finishes' },
+        { word: 'braver', emoji: '🦁', meaning: 'more confident to try' },
+        { word: 'big dream', emoji: '💭', meaning: 'something amazing you want' }
+      ],
       sentences: [
         'Hello! This special story is all about {{name}}.',
         '{{name}} is a very {{trait}} ten-year-old girl.',
@@ -351,6 +369,12 @@
       title: 'The Dream House Party',
       sceneKind: 'dreamhouse',
       themeColor: '#f59e0b',
+      keyWords: [
+        { word: 'brand-new', emoji: '✨', meaning: 'fresh and completely new' },
+        { word: 'fluffy', emoji: '🐱', meaning: 'super soft and cozy' },
+        { word: 'afternoon', emoji: '☀️', meaning: 'time after lunch' },
+        { word: 'sunset', emoji: '🌅', meaning: 'when the sky turns pink' }
+      ],
       sentences: [
         'Sofia builds a brand-new rainbow house in her game world.',
         'She puts a glowing star lamp and a fluffy cat sofa in the living room.',

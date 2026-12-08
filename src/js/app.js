@@ -22,10 +22,16 @@
       slowVoice: initialPrefs.slowVoice
     });
 
+    const worldDecorRibbon = d.getElementById('worldDecorRibbon');
     const headerAvatarSlot = d.getElementById('headerAvatarSlot');
     const mascotBubble = d.getElementById('mascotBubble');
     const hudStars = d.getElementById('hudStars');
     const hudLevel = d.getElementById('hudLevel');
+    const hudNextGoal = d.getElementById('hudNextGoal');
+
+    if (worldDecorRibbon && typeof visuals.renderFlowerBackdropSvg === 'function') {
+      worldDecorRibbon.innerHTML = visuals.renderFlowerBackdropSvg();
+    }
     const btnSlowVoice = d.getElementById('btnSlowVoice');
     const btnMute = d.getElementById('btnMute');
     const btnTeacherMode = d.getElementById('btnTeacherMode');
@@ -73,13 +79,13 @@
         data: dataWordsQuiz, visuals, store, activityLogic, audio, onMascotSay
       }),
       puzzles: SW.UIQuizPuzzles.mountPuzzlesView(stages.puzzles, {
-        data: dataPuzzlesReading, store, gamesLogic, audio, onMascotSay
+        data: dataPuzzlesReading, visuals, store, gamesLogic, audio, onMascotSay
       }),
       reading: SW.UIReadingGrammar.mountReadingView(stages.reading, {
         data: dataPuzzlesReading, visuals, store, activityLogic, audio, onMascotSay
       }),
       grammar: SW.UIReadingGrammar.mountGrammarView(stages.grammar, {
-        dataGrammar, store, gamesLogic, audio, onMascotSay
+        dataGrammar, visuals, store, gamesLogic, audio, onMascotSay
       }),
       wordgames: SW.UIWordGamesRewards.mountWordGamesView(stages.wordgames, {
         data: dataWordsQuiz, visuals, store, gamesLogic, audio, onMascotSay
@@ -95,6 +101,12 @@
       const level = stateMod.getLevelForStars(state.stars, dataWordsQuiz.LEVELS);
       if (hudStars) hudStars.textContent = '⭐ ' + state.stars;
       if (hudLevel) hudLevel.textContent = level.icon + ' ' + level.name;
+      if (hudNextGoal) {
+        const nextAcc = dataWordsQuiz.ACCESSORIES.find(a => state.stars < a.minStars);
+        hudNextGoal.textContent = nextAcc
+          ? '🎯 ' + (nextAcc.minStars - state.stars) + '⭐ to ' + nextAcc.icon + ' ' + nextAcc.title
+          : '👑 All Avatar Items Unlocked!';
+      }
 
       if (headerAvatarSlot) {
         headerAvatarSlot.innerHTML = visuals.renderAvatarSvg({
@@ -261,7 +273,8 @@
 
     const startState = store.getState();
     syncHud(startState);
-    const startStage = startState.profile.name && startState.profile.likes.length ? 'words' : 'profile';
+    const hasName = typeof startState.profile.name === 'string' && startState.profile.name.trim().length > 0;
+    const startStage = hasName && startState.profile.likes.length ? 'words' : 'profile';
     navigate(startStage);
 
     return { navigate };

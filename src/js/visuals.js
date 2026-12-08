@@ -346,11 +346,131 @@
     );
   }
 
+  function renderPkxdCharacterSvg(charId, size) {
+    const s = safeSize(size, 76);
+    const gid = nextGradId('pkChar');
+
+    if (charId === 'botxd') {
+      return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true">' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient></defs>' +
+          '<circle cx="60" cy="60" r="56" fill="url(#' + gid + ')" stroke="#ffffff" stroke-width="3"/>' +
+          '<line x1="60" y1="16" x2="60" y2="30" stroke="#7c5cff" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="60" cy="14" r="6" fill="#facc15" stroke="#ffffff" stroke-width="2"/>' +
+          '<rect x="26" y="28" width="68" height="46" rx="18" fill="#7c5cff" stroke="#ffffff" stroke-width="3"/>' +
+          '<rect x="34" y="38" width="52" height="26" rx="11" fill="#1e1b4b"/>' +
+          '<circle cx="48" cy="51" r="6" fill="#38bdf8"/><circle cx="72" cy="51" r="6" fill="#38bdf8"/>' +
+          '<circle cx="46" cy="49" r="2.2" fill="#ffffff"/><circle cx="70" cy="49" r="2.2" fill="#ffffff"/>' +
+          '<path d="M53,58 Q60,63 67,58" fill="none" stroke="#ff5ca8" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<rect x="38" y="76" width="44" height="28" rx="12" fill="#18b8a8" stroke="#ffffff" stroke-width="3"/>' +
+          '<polygon points="60,82 62,88 68,88 63,92 65,98 60,94 55,98 57,92 52,88 58,88" fill="#facc15"/>' +
+          '<circle cx="22" cy="82" r="8" fill="#ff5ca8" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<circle cx="98" cy="70" r="8" fill="#ff5ca8" stroke="#ffffff" stroke-width="2.5"/>' +
+        '</svg>'
+      );
+    }
+
+    if (charId === 'nova') {
+      return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true">' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#fef08a"/></linearGradient></defs>' +
+          '<circle cx="60" cy="60" r="56" fill="url(#' + gid + ')" stroke="#ffffff" stroke-width="3"/>' +
+          '<circle cx="34" cy="36" r="13" fill="#ff5ca8"/><circle cx="86" cy="36" r="13" fill="#7c5cff"/>' +
+          '<path d="M32,108 C32,82 44,74 60,74 C76,74 88,82 88,108 Z" fill="#7c5cff" stroke="#ffffff" stroke-width="3"/>' +
+          '<circle cx="60" cy="54" r="24" fill="#ffe1cc"/>' +
+          '<path d="M36,50 C40,30 80,30 84,50 C74,40 66,40 60,46 C54,40 46,40 36,50 Z" fill="#ff5ca8"/>' +
+          '<rect x="40" y="48" width="17" height="12" rx="5" fill="#1e1b4b" stroke="#facc15" stroke-width="2.2"/>' +
+          '<rect x="63" y="48" width="17" height="12" rx="5" fill="#1e1b4b" stroke="#facc15" stroke-width="2.2"/>' +
+          '<line x1="57" y1="54" x2="63" y2="54" stroke="#facc15" stroke-width="2.2"/>' +
+          '<path d="M52,66 Q60,73 68,66" fill="none" stroke="#231942" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<polygon points="60,82 63,89 70,89 64,93 66,100 60,96 54,100 56,93 50,89 57,89" fill="#facc15"/>' +
+        '</svg>'
+      );
+    }
+
+    if (charId === 'builder') {
+      return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true">' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#bbf7d0"/></linearGradient></defs>' +
+          '<circle cx="60" cy="60" r="56" fill="url(#' + gid + ')" stroke="#ffffff" stroke-width="3"/>' +
+          '<path d="M32,108 C32,82 44,76 60,76 C76,76 88,82 88,108 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>' +
+          '<circle cx="60" cy="56" r="23" fill="#ffe1cc"/>' +
+          '<path d="M35,48 C38,26 82,26 85,48 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<rect x="33" y="44" width="54" height="8" rx="4" fill="#ff5ca8"/>' +
+          '<circle cx="51" cy="57" r="3.6" fill="#231942"/><circle cx="69" cy="57" r="3.6" fill="#231942"/>' +
+          '<circle cx="50" cy="56" r="1.3" fill="#ffffff"/><circle cx="68" cy="56" r="1.3" fill="#ffffff"/>' +
+          '<ellipse cx="44" cy="63" rx="4" ry="2.2" fill="#ff8fab" opacity="0.7"/>' +
+          '<ellipse cx="76" cy="63" rx="4" ry="2.2" fill="#ff8fab" opacity="0.7"/>' +
+          '<path d="M53,66 Q60,72 67,66" fill="none" stroke="#231942" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<circle cx="94" cy="84" r="9" fill="#ff5ca8" stroke="#ffffff" stroke-width="2"/>' +
+        '</svg>'
+      );
+    }
+
+    // Default: starpet (magical winged unicorn-kitty!)
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" aria-hidden="true">' +
+        '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient></defs>' +
+        '<circle cx="60" cy="60" r="56" fill="url(#' + gid + ')" stroke="#ffffff" stroke-width="3"/>' +
+        '<path d="M38,66 C14,48 12,74 34,82 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>' +
+        '<path d="M82,66 C106,48 108,74 86,82 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>' +
+        petFaceMarkup('unicorn', 60, 66, 1.25) +
+      '</svg>'
+    );
+  }
+
+  function flowerCluster(cx, cy, petalColor, centerColor, scale) {
+    return (
+      '<g transform="translate(' + cx + ',' + cy + ') scale(' + scale + ')">' +
+        '<circle cx="0" cy="-10" r="7" fill="' + petalColor + '"/>' +
+        '<circle cx="10" cy="-3" r="7" fill="' + petalColor + '"/>' +
+        '<circle cx="6" cy="8" r="7" fill="' + petalColor + '"/>' +
+        '<circle cx="-6" cy="8" r="7" fill="' + petalColor + '"/>' +
+        '<circle cx="-10" cy="-3" r="7" fill="' + petalColor + '"/>' +
+        '<circle cx="0" cy="0" r="6" fill="' + centerColor + '"/>' +
+      '</g>'
+    );
+  }
+
+  function renderFlowerBackdropSvg() {
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        // Soft fluffy clouds
+        '<g fill="#ffffff" opacity="0.72">' +
+          '<circle cx="110" cy="48" r="24"/><circle cx="136" cy="44" r="30"/><circle cx="164" cy="52" r="22"/>' +
+          '<circle cx="960" cy="46" r="24"/><circle cx="990" cy="40" r="32"/><circle cx="1020" cy="50" r="22"/>' +
+        '</g>' +
+        // Blooming pastel flowers
+        flowerCluster(62, 128, '#ff8fab', '#facc15', 1.15) +
+        flowerCluster(185, 146, '#c084fc', '#fef08a', 0.9) +
+        flowerCluster(340, 42, '#fde047', '#ff5ca8', 0.78) +
+        flowerCluster(540, 148, '#6ee7b7', '#f59e0b', 0.85) +
+        flowerCluster(760, 38, '#f9a8d4', '#facc15', 0.8) +
+        flowerCluster(910, 144, '#93c5fd', '#ff5ca8', 0.95) +
+        flowerCluster(1126, 122, '#ff7ac6', '#fde047', 1.2) +
+        // Cute little butterfly
+        '<g transform="translate(650,52) rotate(-10)">' +
+          '<ellipse cx="-10" cy="-4" rx="10" ry="7" fill="#ff5ca8" opacity="0.85"/>' +
+          '<ellipse cx="10" cy="-4" rx="10" ry="7" fill="#ff5ca8" opacity="0.85"/>' +
+          '<ellipse cx="-8" cy="6" rx="7" ry="5" fill="#7c5cff" opacity="0.85"/>' +
+          '<ellipse cx="8" cy="6" rx="7" ry="5" fill="#7c5cff" opacity="0.85"/>' +
+          '<rect x="-2" y="-8" width="4" height="18" rx="2" fill="#231942"/>' +
+        '</g>' +
+        // Twinkling stars
+        '<polygon points="270,94 273,101 281,101 275,105 277,112 270,108 263,112 265,105 259,101 267,101" fill="#facc15" opacity="0.85"/>' +
+        '<polygon points="845,88 848,95 856,95 850,99 852,106 845,102 838,106 840,99 834,95 842,95" fill="#38bdf8" opacity="0.8"/>' +
+        '<polygon points="1068,54 1071,61 1079,61 1073,65 1075,72 1068,68 1061,72 1063,65 1057,61 1065,61" fill="#facc15" opacity="0.9"/>' +
+      '</svg>'
+    );
+  }
+
   const exported = {
     renderAvatarSvg,
     renderWordArtSvg,
     renderStorySceneSvg,
-    renderPetEggSvg
+    renderPetEggSvg,
+    renderPkxdCharacterSvg,
+    renderFlowerBackdropSvg
   };
 
   if (typeof module !== 'undefined' && module.exports) {

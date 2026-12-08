@@ -31,6 +31,16 @@
       header.appendChild(titleBox);
       container.appendChild(header);
 
+      const helper = el(doc, 'div', { className: 'pkxd-helper-banner' });
+      const helperAva = el(doc, 'div', { className: 'pkxd-helper-avatar' });
+      helperAva.innerHTML = visuals.renderPkxdCharacterSvg('nova', 66);
+      helper.appendChild(helperAva);
+      const helperTxt = el(doc, 'div');
+      helperTxt.appendChild(el(doc, 'span', { className: 'pkxd-helper-name' }, '✨ Nova · PK XD Star Guide'));
+      helperTxt.appendChild(el(doc, 'p', { className: 'pkxd-helper-line' }, 'Hi superstar! Tap your favorite chips below and hear your own English story! 🌸'));
+      helper.appendChild(helperTxt);
+      container.appendChild(helper);
+
       const grid = el(doc, 'div', { className: 'profile-grid' });
 
       // Left column: Live SVG Avatar Studio
@@ -237,18 +247,17 @@
         const wrap = el(doc, 'div', { className: 'flashcard-wrap' });
         const card = el(doc, 'div', {
           className: 'flashcard',
-          tabindex: '0',
-          role: 'button',
-          'aria-label': 'Flashcard ' + w.word + '. Tap to flip.'
+          'aria-label': 'Flashcard ' + w.word
         });
 
         // Front face
-        const front = el(doc, 'div', { className: 'flashcard-face' + (isGold ? ' is-gold' : '') });
+        const front = el(doc, 'div', { className: 'flashcard-face flashcard-front' + (isGold ? ' is-gold' : '') });
         const art = el(doc, 'div');
         art.innerHTML = visuals.renderWordArtSvg(w);
         front.appendChild(art);
 
         front.appendChild(el(doc, 'div', { className: 'word-title' }, w.word));
+        front.appendChild(el(doc, 'span', { className: 'say-it-pill' }, '🗣️ Say: ' + (w.sayIt || w.word)));
         const syl = el(doc, 'div', { className: 'word-syllables' });
         for (const s of w.syllables) syl.appendChild(el(doc, 'span', { className: 'syllable-pill' }, s));
         front.appendChild(syl);
@@ -266,43 +275,55 @@
           ev.stopPropagation();
           audio.speak(w.word);
         });
+        const flipBtn = el(doc, 'button', { type: 'button', className: 'btn btn-soft btn-sm' }, '🔄 Meaning');
+        flipBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          card.classList.toggle('is-flipped');
+          audio.playSfx('pop');
+        });
         const trainBtn = el(doc, 'button', { type: 'button', className: 'btn btn-primary btn-sm' }, '🔁 Practice 4x');
         trainBtn.addEventListener('click', ev => {
           ev.stopPropagation();
           openGymFor(w.id);
         });
         frontBtns.appendChild(hearBtn);
+        frontBtns.appendChild(flipBtn);
         frontBtns.appendChild(trainBtn);
         front.appendChild(frontBtns);
 
         // Back face
         const back = el(doc, 'div', { className: 'flashcard-face flashcard-back' + (isGold ? ' is-gold' : '') });
-        back.appendChild(el(doc, 'div', { style: 'font-size:1.8rem;' }, w.emoji));
-        back.appendChild(el(doc, 'div', { style: 'font-weight:900;font-size:1.15rem;' }, w.word + ' ' + w.phonetic));
-        back.appendChild(el(doc, 'p', { style: 'margin:4px 0;font-size:0.92rem;font-weight:700;' }, w.definition));
-        back.appendChild(el(doc, 'p', { style: 'margin:4px 0;font-size:0.88rem;color:#5c527a;font-style:italic;' }, '"' + w.example + '"'));
+        back.appendChild(el(doc, 'div', { style: 'font-size:1.7rem;' }, w.emoji + ' ' + w.word));
+        back.appendChild(el(doc, 'span', { className: 'say-it-pill' }, '🗣️ ' + (w.sayIt || w.word)));
+        back.appendChild(el(doc, 'p', { style: 'margin:4px 0;font-size:0.9rem;font-weight:800;' }, w.definition));
+        back.appendChild(el(doc, 'p', { style: 'margin:2px 0;font-size:0.86rem;color:#5c527a;font-style:italic;' }, '"' + w.example + '"'));
+        if (w.sentenceFrame) {
+          back.appendChild(el(doc, 'div', { className: 'sentence-frame-box' }, '💬 Try saying: "' + w.sentenceFrame + '"'));
+        }
 
-        const backSpeak = el(doc, 'button', { type: 'button', className: 'btn btn-mint btn-sm' }, '🔊 Hear Sentence');
+        const backBtns = el(doc, 'div', { style: 'display:flex;gap:6px;flex-wrap:wrap;justify-content:center;' });
+        const backSpeak = el(doc, 'button', { type: 'button', className: 'btn btn-mint btn-sm' }, '🔊 Sentence');
         backSpeak.addEventListener('click', ev => {
           ev.stopPropagation();
           audio.speak(w.speakText);
         });
-        back.appendChild(backSpeak);
-        back.appendChild(el(doc, 'div', { className: 'teacher-prompt-box', style: 'margin-top:6px;padding:6px 8px;font-size:0.8rem;' }, '🗣️ ' + w.teacherPrompt));
+        const backFlip = el(doc, 'button', { type: 'button', className: 'btn btn-soft btn-sm' }, '🔄 Front');
+        backFlip.addEventListener('click', ev => {
+          ev.stopPropagation();
+          card.classList.toggle('is-flipped');
+          audio.playSfx('pop');
+        });
+        backBtns.appendChild(backSpeak);
+        backBtns.appendChild(backFlip);
+        back.appendChild(backBtns);
+        back.appendChild(el(doc, 'div', { className: 'teacher-prompt-box', style: 'margin-top:4px;padding:6px 8px;font-size:0.78rem;' }, '🗣️ ' + w.teacherPrompt));
 
         card.appendChild(front);
         card.appendChild(back);
 
-        const toggleFlip = () => {
+        card.addEventListener('click', () => {
           card.classList.toggle('is-flipped');
           audio.playSfx('pop');
-        };
-        card.addEventListener('click', toggleFlip);
-        card.addEventListener('keydown', ev => {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            toggleFlip();
-          }
         });
 
         wrap.appendChild(card);
@@ -381,12 +402,19 @@
         const artBox = el(doc, 'div');
         artBox.innerHTML = visuals.renderWordArtSvg(word);
         body.appendChild(artBox);
-        body.appendChild(el(doc, 'h3', { style: 'font-size:1.9rem;margin:6px 0;' }, word.word));
-        body.appendChild(el(doc, 'p', { style: 'font-weight:700;' }, word.definition + ' — "' + word.example + '"'));
+        body.appendChild(el(doc, 'h3', { style: 'font-size:1.95rem;margin:6px 0 4px;' }, word.word));
+        body.appendChild(el(doc, 'span', { className: 'say-it-pill' }, '🗣️ Say it like: ' + (word.sayIt || word.word)));
+        body.appendChild(el(doc, 'p', { style: 'font-weight:700;margin-top:8px;' }, word.definition + ' — "' + word.example + '"'));
+        if (word.sentenceFrame) {
+          body.appendChild(el(doc, 'div', { className: 'sentence-frame-box', style: 'max-width:460px;margin:8px auto;' }, '💬 Your turn to speak: "' + word.sentenceFrame + '"'));
+        }
         const row = el(doc, 'div', { style: 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;' });
         const hearBtn = el(doc, 'button', { type: 'button', className: 'btn btn-mint' }, '🔊 Listen & Repeat');
         hearBtn.addEventListener('click', () => audio.speak(word.speakText));
-        const doneBtn = el(doc, 'button', { type: 'button', className: 'btn btn-primary' }, '🗣️ I Said It Out Loud! (+1 ⭐)');
+        const alreadyEarnedStep1 = doneSteps.includes(1);
+        const doneBtn = el(doc, 'button', { type: 'button', className: 'btn btn-primary' },
+          alreadyEarnedStep1 ? '🗣️ Practice Saying It Again! ✓' : '🗣️ I Said It Out Loud! (+1 ⭐)'
+        );
         doneBtn.addEventListener('click', completeStepSuccess);
         row.appendChild(hearBtn);
         row.appendChild(doneBtn);

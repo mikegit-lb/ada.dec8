@@ -44,6 +44,18 @@
       header.appendChild(titleBox);
       container.appendChild(header);
 
+      if (visuals && typeof visuals.renderPkxdCharacterSvg === 'function') {
+        const helper = el(doc, 'div', { className: 'pkxd-helper-banner' });
+        const helperAva = el(doc, 'div', { className: 'pkxd-helper-avatar' });
+        helperAva.innerHTML = visuals.renderPkxdCharacterSvg('starpet', 62);
+        helper.appendChild(helperAva);
+        const helperTxt = el(doc, 'div');
+        helperTxt.appendChild(el(doc, 'span', { className: 'pkxd-helper-name' }, '🦄 Star Unicorn-Kitty · Story Friend'));
+        helperTxt.appendChild(el(doc, 'p', { className: 'pkxd-helper-line' }, 'Tap the warm-up flower pills first, then tap ANY sentence in the story to hear it read aloud! 🌸'));
+        helper.appendChild(helperTxt);
+        container.appendChild(helper);
+      }
+
       // 4 Story tabs
       const tabs = el(doc, 'div', { className: 'pill-bar' });
       data.STORIES.forEach((st, idx) => {
@@ -66,8 +78,27 @@
       banner.innerHTML = visuals.renderStorySceneSvg(story.sceneKind);
       container.appendChild(banner);
 
+      // Pre-Reading Key Words Warm-Up Strip (Tap to Hear!)
+      if (Array.isArray(story.keyWords) && story.keyWords.length) {
+        const kwBox = el(doc, 'div', { className: 'keywords-box' });
+        kwBox.appendChild(el(doc, 'strong', { style: 'color:#9d174d;' }, '🌸 Warm-Up Key Words (Tap a pill to hear it before reading!):'));
+        const kwStrip = el(doc, 'div', { className: 'keywords-strip' });
+        for (const kw of story.keyWords) {
+          const pill = el(doc, 'button', { type: 'button', className: 'keyword-pill' });
+          pill.appendChild(el(doc, 'span', null, kw.emoji + ' ' + kw.word));
+          pill.appendChild(el(doc, 'span', { className: 'keyword-meaning' }, '— ' + kw.meaning));
+          pill.addEventListener('click', () => {
+            audio.speak(kw.word + '. ' + kw.meaning);
+            onMascotSay('Nice warm-up! "' + kw.word + '" means: ' + kw.meaning + '!');
+          });
+          kwStrip.appendChild(pill);
+        }
+        kwBox.appendChild(kwStrip);
+        container.appendChild(kwBox);
+      }
+
       // Story Book with clickable sentence spans (strictly textContent!)
-      const book = el(doc, 'div', { className: 'story-book' });
+      const book = el(doc, 'div', { className: 'story-book', id: 'activeStoryBook' });
       const bookTop = el(doc, 'div', { style: 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;' });
       bookTop.appendChild(el(doc, 'h3', { style: 'margin:0;color:#5c3cd9;' }, story.title));
 
@@ -120,6 +151,10 @@
             audio.speak(activityLogic.interpolateStoryText(clue.sentenceText, profile));
             onMascotSay('Look at the glowing yellow sentence in the story — the answer is hiding right there!');
             render();
+            const bookEl = doc.getElementById('activeStoryBook');
+            if (bookEl && typeof bookEl.scrollIntoView === 'function') {
+              bookEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
           }
         });
         meta.appendChild(clueBtn);
@@ -240,6 +275,18 @@
       header.appendChild(titleBox);
       container.appendChild(header);
 
+      if (deps.visuals && typeof deps.visuals.renderPkxdCharacterSvg === 'function') {
+        const helper = el(doc, 'div', { className: 'pkxd-helper-banner' });
+        const helperAva = el(doc, 'div', { className: 'pkxd-helper-avatar' });
+        helperAva.innerHTML = deps.visuals.renderPkxdCharacterSvg('botxd', 62);
+        helper.appendChild(helperAva);
+        const helperTxt = el(doc, 'div');
+        helperTxt.appendChild(el(doc, 'span', { className: 'pkxd-helper-name' }, '🤖 Bot-XD · Grammar Coach'));
+        helperTxt.appendChild(el(doc, 'p', { className: 'pkxd-helper-line' }, 'Check the 60-second Mini Lesson pills first, then pop balloons, sort backpacks & fix silly sentences!'));
+        helper.appendChild(helperTxt);
+        container.appendChild(helper);
+      }
+
       // 4 Grammar Game selector tabs
       const gameTabs = [
         { id: 'balloon', label: '🎈 Balloon Pop (am/is/are)' },
@@ -271,6 +318,24 @@
         strip.appendChild(dot);
       });
       container.appendChild(strip);
+
+      // 60-Second Visual A1 Grammar Mini-Lesson Card ("Learn It First!")
+      const guide = dataGrammar.GRAMMAR_GUIDES && dataGrammar.GRAMMAR_GUIDES[activeGame];
+      if (guide) {
+        const gCard = el(doc, 'div', { className: 'grammar-guide-card' });
+        gCard.appendChild(el(doc, 'strong', { style: 'font-size:1.05rem;color:#5c3cd9;display:block;' }, guide.title));
+        gCard.appendChild(el(doc, 'p', { style: 'margin:3px 0 0;font-weight:700;color:#5c527a;font-size:0.92rem;' }, guide.summary + ' (Tap any rule card to hear examples!)'));
+        const rGrid = el(doc, 'div', { className: 'grammar-rules-grid' });
+        for (const r of guide.rules) {
+          const rBtn = el(doc, 'button', { type: 'button', className: 'grammar-rule-item' });
+          rBtn.appendChild(el(doc, 'span', { className: 'grammar-rule-pill' }, r.pill));
+          rBtn.appendChild(el(doc, 'div', { style: 'font-weight:800;font-size:0.9rem;color:#241942;' }, '🔊 ' + r.example));
+          rBtn.addEventListener('click', () => audio.speak(r.example));
+          rGrid.appendChild(rBtn);
+        }
+        gCard.appendChild(rGrid);
+        container.appendChild(gCard);
+      }
 
       const card = el(doc, 'div', { className: 'activity-card', style: 'text-align:center;' });
       const meta = el(doc, 'div', { className: 'activity-meta' });
