@@ -45,6 +45,7 @@
       prefs: {
         muted: false,
         slowVoice: false,
+        voice: 'amy',
         teacherMode: false,
         relaxedBubblePop: false
       }
@@ -138,6 +139,7 @@
     if (raw.prefs && typeof raw.prefs === 'object') {
       merged.prefs.muted = Boolean(raw.prefs.muted);
       merged.prefs.slowVoice = Boolean(raw.prefs.slowVoice);
+      merged.prefs.voice = raw.prefs.voice === 'ryan' ? 'ryan' : 'amy';
       merged.prefs.teacherMode = Boolean(raw.prefs.teacherMode);
       merged.prefs.relaxedBubblePop = Boolean(raw.prefs.relaxedBubblePop);
     }
@@ -334,6 +336,9 @@
         if (!prefs || typeof prefs !== 'object') return;
         for (const k of ['muted', 'slowVoice', 'teacherMode', 'relaxedBubblePop']) {
           if (typeof prefs[k] === 'boolean') state.prefs[k] = prefs[k];
+        }
+        if (prefs.voice === 'amy' || prefs.voice === 'ryan') {
+          state.prefs.voice = prefs.voice;
         }
         reconcileAndNotify(state.unlockedBadges.slice(), getUnlockedAccessories(state.stars, accessories));
       },

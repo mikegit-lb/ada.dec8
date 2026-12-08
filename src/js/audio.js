@@ -10,12 +10,34 @@
     hatch:   [{ freq: 440, dur: 0.08 }, { freq: 554.37, dur: 0.08 }, { freq: 659.25, dur: 0.08 }, { freq: 880, dur: 0.12 }, { freq: 1174.66, dur: 0.24 }]
   };
 
+  const VOICE_MODELS = {
+    amy: 'en_US-amy-medium',
+    ryan: 'en_US-ryan-medium'
+  };
+
+  function normalizePhrase(text) {
+    return typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
+  }
+
   function createAudioController(env, prefs) {
     const host = env !== undefined ? env : root;
     const p = prefs || {};
     let muted = typeof p.muted === 'boolean' ? p.muted : Boolean(host && host.muted);
     let slowVoice = typeof p.slowVoice === 'boolean' ? p.slowVoice : Boolean(host && host.slowVoice);
+    let voice = p.voice === 'ryan' ? 'ryan' : 'amy';
     let audioCtx = null;
+    let currentClip = null;
+    const clipCache = new Map();
+
+    function getManifests() {
+      if (p.manifests && typeof p.manifests === 'object') return p.manifests;
+      if (host && host.StarWorld && host.StarWorld.AudioManifest) return host.StarWorld.AudioManifest;
+      return {};
+    }
+
+    function getAudioCtor() {
+      return host && typeof host.Audio === 'function' ? host.Audio : null;
+    }
 
     function getSynth() {
       return host && host.speechSynthesis ? host.speechSynthesis : null;
@@ -39,26 +61,92 @@
       }
     }
 
+    function findClipSrc(phrase) {
+      const manifests = getManifests();
+      const preferredModel = VOICE_MODELS[voice] || VOICE_MODELS.amy;
+      if (manifests[preferredModel] && manifests[preferredModel][phrase]) {
+        return manifests[preferredModel][phrase];
+      }
+      for (const modelKey of Object.keys(manifests)) {
+        if (manifests[modelKey] && manifests[modelKey][phrase]) {
+          return manifests[modelKey][phrase];
+        }
+      }
+      return null;
+    }
+
+    function stopCurrentPlayback() {
+      if (currentClip) {
+        try {
+          currentClip.pause();
+          currentClip.currentTime = 0;
+        } catch (_err) { /* ignore */ }
+        currentClip = null;
+      }
+      const synth = getSynth();
+      if (synth && typeof synth.cancel === 'function') {
+        try { synth.cancel(); } catch (_err) { /* ignore */ }
+      }
+    }
+
+    function speakWithBrowser(phrase) {
+      const synth = getSynth();
+      const Utterance = getUtteranceCtor();
+      if (!synth || !Utterance) return false;
+      try {
+        const u = new Utterance(phrase);
+        u.lang = 'en-US';
+        u.rate = slowVoice ? 0.75 : 1.0;
+        if (typeof synth.getVoices === 'function') {
+          const voices = synth.getVoices() || [];
+          const pick = voices.find(v => /en[-_]US/i.test(v.lang) && /natural|neural|google|samantha|aria|ava|zira/i.test(v.name))
+            || voices.find(v => /en[-_]US/i.test(v.lang));
+          if (pick) u.voice = pick;
+        }
+        synth.speak(u);
+        return true;
+      } catch (_err) {
+        return false;
+      }
+    }
+
     return {
       canSpeak() {
-        return Boolean(getSynth() && getUtteranceCtor());
+        const hasBrowserSpeech = Boolean(getSynth() && getUtteranceCtor());
+        const hasClips = Boolean(getAudioCtor() && Object.keys(getManifests()).length > 0);
+        return hasBrowserSpeech || hasClips;
       },
 
       speak(text) {
-        if (muted || typeof text !== 'string' || !text.trim()) return false;
-        const synth = getSynth();
-        const Utterance = getUtteranceCtor();
-        if (!synth || !Utterance) return false;
-        try {
-          if (typeof synth.cancel === 'function') synth.cancel();
-          const u = new Utterance(text.trim());
-          u.lang = 'en-US';
-          u.rate = slowVoice ? 0.75 : 1.0;
-          synth.speak(u);
-          return true;
-        } catch (_err) {
-          return false;
+        const phrase = normalizePhrase(text);
+        if (muted || !phrase) return false;
+
+        stopCurrentPlayback();
+
+        const AudioCtor = getAudioCtor();
+        const clipSrc = AudioCtor ? findClipSrc(phrase) : null;
+        if (clipSrc) {
+          try {
+            let clip = clipCache.get(clipSrc);
+            if (!clip) {
+              clip = new AudioCtor(clipSrc);
+              clip.preload = 'auto';
+              clipCache.set(clipSrc, clip);
+            }
+            clip.playbackRate = slowVoice ? 0.75 : 1.0;
+            try { clip.currentTime = 0; } catch (_e) { /* ignore */ }
+            currentClip = clip;
+            const playPromise = clip.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => speakWithBrowser(phrase));
+            }
+            return true;
+          } catch (_err) {
+            return speakWithBrowser(phrase);
+          }
         }
+
+        return speakWithBrowser(phrase);
       },
 
       playSfx(kind) {
@@ -91,14 +179,24 @@
         }
       },
 
+      setVoice(nextVoice) {
+        if (nextVoice === 'amy' || nextVoice === 'ryan') {
+          voice = nextVoice;
+        }
+      },
+
+      getVoice() {
+        return voice;
+      },
+
+      cycleVoice() {
+        voice = voice === 'amy' ? 'ryan' : 'amy';
+        return voice;
+      },
+
       setMuted(val) {
         muted = Boolean(val);
-        if (muted) {
-          const synth = getSynth();
-          if (synth && typeof synth.cancel === 'function') {
-            try { synth.cancel(); } catch (_err) { /* ignore */ }
-          }
-        }
+        if (muted) stopCurrentPlayback();
       },
 
       isMuted() {
@@ -107,6 +205,7 @@
 
       setSlowVoice(val) {
         slowVoice = Boolean(val);
+        clipCache.forEach(c => { c.playbackRate = slowVoice ? 0.75 : 1.0; });
       },
 
       isSlowVoice() {
@@ -115,7 +214,7 @@
     };
   }
 
-  const exported = { createAudioController };
+  const exported = { VOICE_MODELS, createAudioController };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = exported;

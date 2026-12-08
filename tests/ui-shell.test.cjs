@@ -10,7 +10,7 @@ test('index.html contains all required anchors and 13 ordered classic defer scri
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const requiredIds = [
     'headerAvatarSlot', 'mascotBubble', 'hudStars', 'hudLevel',
-    'btnSlowVoice', 'btnMute', 'btnTeacherMode', 'teacherBar',
+    'btnVoice', 'btnSlowVoice', 'btnMute', 'btnTeacherMode', 'teacherBar',
     'btnSpeakingStar', 'btnBrainBreak', 'brainBreakBox', 'trailNav',
     'stage-profile', 'stage-words', 'stage-quiz', 'stage-puzzles',
     'stage-reading', 'stage-grammar', 'stage-wordgames', 'stage-rewards',
@@ -30,6 +30,7 @@ test('index.html contains all required anchors and 13 ordered classic defer scri
     'src/js/state.js',
     'src/js/activity-logic.js',
     'src/js/games-logic.js',
+    'src/js/audio-manifest.js',
     'src/js/audio.js',
     'src/js/ui-profile-words.js',
     'src/js/ui-quiz-puzzles.js',

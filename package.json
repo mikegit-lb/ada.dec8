@@ -5,7 +5,8 @@
   "description": "My Star World (PK XD Edition) — Personalized 1-on-1 A1 ESL classroom game with inline-SVG visuals, repetitive vocab gym, 20+ questions, puzzles, reading stories, grammar games, and fun word games.",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check src/js/data-words-quiz.js && node --check src/js/data-puzzles-reading.js && node --check src/js/data-grammar.js && node --check src/js/visuals.js && node --check src/js/state.js && node --check src/js/activity-logic.js && node --check src/js/games-logic.js && node --check src/js/audio.js && node --check src/js/ui-profile-words.js && node --check src/js/ui-quiz-puzzles.js && node --check src/js/ui-reading-grammar.js && node --check src/js/ui-wordgames-rewards.js && node --check src/js/app.js && npm test",
+    "audio:build": "python scripts/build-audio.py",
+    "check": "node --check src/js/data-words-quiz.js && node --check src/js/data-puzzles-reading.js && node --check src/js/data-grammar.js && node --check src/js/visuals.js && node --check src/js/state.js && node --check src/js/activity-logic.js && node --check src/js/games-logic.js && node --check src/js/audio-manifest.js && node --check src/js/audio.js && node --check src/js/ui-profile-words.js && node --check src/js/ui-quiz-puzzles.js && node --check src/js/ui-reading-grammar.js && node --check src/js/ui-wordgames-rewards.js && node --check src/js/app.js && npm test",
     "serve": "python -m http.server 8080"
   },
   "license": "UNLICENSED"

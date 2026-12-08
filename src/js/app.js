@@ -18,8 +18,10 @@
     const store = stateMod.createStore({ data: dataWordsQuiz });
     const initialPrefs = store.getState().prefs;
     const audio = audioMod.createAudioController(root, {
+      manifests: SW.AudioManifest,
       muted: initialPrefs.muted,
-      slowVoice: initialPrefs.slowVoice
+      slowVoice: initialPrefs.slowVoice,
+      voice: initialPrefs.voice
     });
 
     const worldDecorRibbon = d.getElementById('worldDecorRibbon');
@@ -32,6 +34,7 @@
     if (worldDecorRibbon && typeof visuals.renderFlowerBackdropSvg === 'function') {
       worldDecorRibbon.innerHTML = visuals.renderFlowerBackdropSvg();
     }
+    const btnVoice = d.getElementById('btnVoice');
     const btnSlowVoice = d.getElementById('btnSlowVoice');
     const btnMute = d.getElementById('btnMute');
     const btnTeacherMode = d.getElementById('btnTeacherMode');
@@ -136,7 +139,11 @@
 
       audio.setMuted(state.prefs.muted);
       audio.setSlowVoice(state.prefs.slowVoice);
+      audio.setVoice(state.prefs.voice || 'amy');
 
+      if (btnVoice) {
+        btnVoice.textContent = state.prefs.voice === 'ryan' ? '👦 Ryan' : '👧 Amy';
+      }
       if (btnSlowVoice) {
         btnSlowVoice.setAttribute('aria-pressed', String(state.prefs.slowVoice));
         btnSlowVoice.textContent = state.prefs.slowVoice ? '🐢 Slow ON' : '🐢 Slow';
@@ -194,6 +201,16 @@
     }
 
     // Wire HUD toggles
+    if (btnVoice) {
+      btnVoice.addEventListener('click', () => {
+        const next = store.getState().prefs.voice === 'ryan' ? 'amy' : 'ryan';
+        audio.setVoice(next);
+        store.setPreferences({ voice: next });
+        audio.speak('Hello! Let us learn English together!');
+        onMascotSay(next === 'ryan' ? '👦 Ryan neural voice is ON!' : '👧 Amy neural voice is ON!');
+      });
+    }
+
     if (btnSlowVoice) {
       btnSlowVoice.addEventListener('click', () => {
         const next = !store.getState().prefs.slowVoice;
