@@ -2,6 +2,12 @@
   'use strict';
 
   const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+  let svgUid = 0;
+
+  function nextGradId(prefix) {
+    svgUid += 1;
+    return prefix + '-' + svgUid;
+  }
 
   function safeHex(val, fallback) {
     return typeof val === 'string' && HEX_RE.test(val) ? val : fallback;
@@ -130,17 +136,18 @@
     const backWings = acc === 'wings' ? accessoryMarkup('wings') : '';
     const frontAcc = acc && acc !== 'wings' ? accessoryMarkup(acc) : '';
     const petBadge = pet ? petFaceMarkup(pet, 132, 132, 0.78) : '';
+    const bgId = nextGradId('swBg');
 
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="' + size + '" height="' + size + '" role="img" aria-label="Star World Avatar">' +
         '<defs>' +
-          '<linearGradient id="swBg" x1="0" y1="0" x2="1" y2="1">' +
+          '<linearGradient id="' + bgId + '" x1="0" y1="0" x2="1" y2="1">' +
             '<stop offset="0%" stop-color="#fef3c7"/>' +
             '<stop offset="50%" stop-color="#fce7f3"/>' +
             '<stop offset="100%" stop-color="#dbeafe"/>' +
           '</linearGradient>' +
         '</defs>' +
-        '<circle cx="80" cy="80" r="76" fill="url(#swBg)" stroke="#ffffff" stroke-width="4"/>' +
+        '<circle cx="80" cy="80" r="76" fill="url(#' + bgId + ')" stroke="#ffffff" stroke-width="4"/>' +
         '<circle cx="28" cy="36" r="4" fill="#facc15" opacity="0.85"/>' +
         '<circle cx="132" cy="34" r="5" fill="#ff5ca8" opacity="0.7"/>' +
         '<circle cx="24" cy="110" r="3.5" fill="#38bdf8" opacity="0.8"/>' +
@@ -243,10 +250,11 @@
 
   function renderStorySceneSvg(sceneKind) {
     if (sceneKind === 'crazyrun') {
+      const gid = nextGradId('crSky');
       return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 130" aria-hidden="true">' +
-          '<defs><linearGradient id="crSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>' +
-          '<rect width="420" height="130" rx="20" fill="url(#crSky)"/>' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>' +
+          '<rect width="420" height="130" rx="20" fill="url(#' + gid + ')"/>' +
           '<path d="M0,115 Q120,68 240,95 T420,76 L420,130 L0,130 Z" fill="#ff5ca8"/>' +
           '<path d="M0,122 Q120,78 240,104 T420,86 L420,130 L0,130 Z" fill="#facc15"/>' +
           '<rect x="118" y="64" width="32" height="20" rx="5" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>' +
@@ -258,10 +266,11 @@
       );
     }
     if (sceneKind === 'petpod') {
+      const gid = nextGradId('ppSky');
       return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 130" aria-hidden="true">' +
-          '<defs><linearGradient id="ppSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#ddd6fe"/></linearGradient></defs>' +
-          '<rect width="420" height="130" rx="20" fill="url(#ppSky)"/>' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#ddd6fe"/></linearGradient></defs>' +
+          '<rect width="420" height="130" rx="20" fill="url(#' + gid + ')"/>' +
           '<ellipse cx="210" cy="108" rx="90" ry="14" fill="#a78bfa" opacity="0.35"/>' +
           '<ellipse cx="210" cy="68" rx="36" ry="44" fill="#c084fc" stroke="#ffffff" stroke-width="4"/>' +
           '<path d="M188,62 L202,72 L214,58 L228,70" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -271,10 +280,11 @@
       );
     }
     if (sceneKind === 'dreamhouse') {
+      const gid = nextGradId('dhSky');
       return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 130" aria-hidden="true">' +
-          '<defs><linearGradient id="dhSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#fed7aa"/></linearGradient></defs>' +
-          '<rect width="420" height="130" rx="20" fill="url(#dhSky)"/>' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#fed7aa"/></linearGradient></defs>' +
+          '<rect width="420" height="130" rx="20" fill="url(#' + gid + ')"/>' +
           '<rect x="0" y="98" width="420" height="32" rx="10" fill="#86efac"/>' +
           '<polygon points="135,58 210,16 285,58" fill="#ff5ca8" stroke="#ffffff" stroke-width="3"/>' +
           '<rect x="150" y="56" width="120" height="56" rx="8" fill="#ffffff" stroke="#ff5ca8" stroke-width="3"/>' +
@@ -285,10 +295,11 @@
       );
     }
     // Default: aboutme
+    const gid = nextGradId('amSky');
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 130" aria-hidden="true">' +
-        '<defs><linearGradient id="amSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#99f6e4"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient></defs>' +
-        '<rect width="420" height="130" rx="20" fill="url(#amSky)"/>' +
+        '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#99f6e4"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient></defs>' +
+        '<rect width="420" height="130" rx="20" fill="url(#' + gid + ')"/>' +
         '<circle cx="74" cy="66" r="32" fill="#ffffff" opacity="0.75"/>' +
         '<polygon points="74,44 80,58 95,58 83,67 88,82 74,73 60,82 65,67 53,58 68,58" fill="#facc15"/>' +
         '<circle cx="210" cy="64" r="42" fill="#ffffff" opacity="0.88" stroke="#ff5ca8" stroke-width="3"/>' +

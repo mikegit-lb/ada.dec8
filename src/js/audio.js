@@ -10,10 +10,11 @@
     hatch:   [{ freq: 440, dur: 0.08 }, { freq: 554.37, dur: 0.08 }, { freq: 659.25, dur: 0.08 }, { freq: 880, dur: 0.12 }, { freq: 1174.66, dur: 0.24 }]
   };
 
-  function createAudioController(env) {
+  function createAudioController(env, prefs) {
     const host = env !== undefined ? env : root;
-    let muted = Boolean(host && host.muted);
-    let slowVoice = Boolean(host && host.slowVoice);
+    const p = prefs || {};
+    let muted = typeof p.muted === 'boolean' ? p.muted : Boolean(host && host.muted);
+    let slowVoice = typeof p.slowVoice === 'boolean' ? p.slowVoice : Boolean(host && host.slowVoice);
     let audioCtx = null;
 
     function getSynth() {

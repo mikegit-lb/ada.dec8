@@ -199,7 +199,12 @@
       container.appendChild(card);
     }
 
-    return { render };
+    function resetState() {
+      deck = activityLogic.createQuestionDeck(data.QUESTIONS);
+      resetPerQuestionUi();
+    }
+
+    return { render, resetState };
   }
 
   function mountPuzzlesView(container, deps) {
@@ -488,11 +493,23 @@
       container.appendChild(card);
     }
 
+    function resetState() {
+      filterType = 'all';
+      const first = data.PUZZLES[0];
+      currentPuzzleId = first.id;
+      scrambleState = first.type === 'scramble' ? gamesLogic.createScrambleState(first) : null;
+      showHint = false;
+      feedback = '';
+      feedbackOk = false;
+      answeredCurrent = false;
+      pickedChoiceIdx = -1;
+    }
+
     function cleanup() {
       doc.removeEventListener('keydown', onKeyDown);
     }
 
-    return { render, cleanup };
+    return { render, cleanup, resetState };
   }
 
   const exported = {

@@ -18,9 +18,15 @@
     const doc = container.ownerDocument;
     const { data, visuals, store, activityLogic, audio, onMascotSay } = deps;
 
-    const session = activityLogic.createReadingSession(data.STORIES, 0);
+    let session = activityLogic.createReadingSession(data.STORIES, 0);
     let highlightedSentenceIdx = -1;
     let questionFeedback = {};
+
+    function resetState() {
+      session = activityLogic.createReadingSession(data.STORIES, 0);
+      highlightedSentenceIdx = -1;
+      questionFeedback = {};
+    }
 
     function render() {
       const state = store.getState();
@@ -169,7 +175,7 @@
       });
     }
 
-    return { render };
+    return { render, resetState };
   }
 
   function mountGrammarView(container, deps) {
@@ -445,7 +451,18 @@
       container.appendChild(card);
     }
 
-    return { render };
+    function resetState() {
+      activeGame = 'balloon';
+      itemIdx = 0;
+      showHint = false;
+      feedback = '';
+      feedbackOk = false;
+      answeredCurrent = false;
+      blocksState = null;
+      fixerSpotted = false;
+    }
+
+    return { render, resetState };
   }
 
   const exported = {

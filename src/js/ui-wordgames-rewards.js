@@ -28,10 +28,16 @@
     let eggFeedback = '';
     let bubbleState = null;
     let bubbleTimer = null;
+    let bubbleMetaEl = null;
     let bubbleFeedback = '';
     let memoryState = null;
     let memoryTimer = null;
     let memoryFeedback = '';
+
+    function formatBubbleMeta(st) {
+      return '🎈 Popped: ' + st.hits + '/8 · Combo: ' + st.combo + '🔥' +
+        (st.relaxed ? ' · 🌿 Relaxed Mode' : ' · ⏱️ ' + st.timeLeft + 's');
+    }
 
     function stopTimers() {
       if (bubbleTimer) {
@@ -41,7 +47,31 @@
       if (memoryTimer) {
         clearTimeout(memoryTimer);
         memoryTimer = null;
+        if (memoryState && memoryState.pendingHide) {
+          gamesLogic.hideUnmatchedCards(memoryState);
+        }
       }
+    }
+
+    function ensureBubbleTimer() {
+      if (bubbleTimer || !bubbleState || bubbleState.relaxed || bubbleState.completed || bubbleState.timedOut) {
+        return;
+      }
+      bubbleTimer = setInterval(() => {
+        if (!bubbleState || bubbleState.completed || bubbleState.timedOut) {
+          stopTimers();
+          return;
+        }
+        const t = gamesLogic.tickBubblePop(bubbleState, 1);
+        if (t.timedOut) {
+          stopTimers();
+          audio.playSfx('oops');
+          bubbleFeedback = 'Time is up! You popped ' + bubbleState.hits + '/8 words — try again or turn on Relaxed Mode!';
+          render();
+        } else if (bubbleMetaEl) {
+          bubbleMetaEl.textContent = formatBubbleMeta(bubbleState);
+        }
+      }, 1000);
     }
 
     function startBubblePop() {
@@ -49,22 +79,8 @@
       const relaxed = Boolean(store.getState().prefs.relaxedBubblePop);
       bubbleState = gamesLogic.createBubblePopRound(data.WORDS, { targetCount: 8, bubbleCount: 5, durationSec: 30, relaxed });
       bubbleFeedback = '';
-      if (!relaxed) {
-        bubbleTimer = setInterval(() => {
-          if (!bubbleState || bubbleState.completed || bubbleState.timedOut) {
-            stopTimers();
-            return;
-          }
-          const t = gamesLogic.tickBubblePop(bubbleState, 1);
-          if (t.timedOut) {
-            stopTimers();
-            audio.playSfx('oops');
-            bubbleFeedback = 'Time is up! You popped ' + bubbleState.hits + '/8 words — try again or turn on Relaxed Mode!';
-          }
-          render();
-        }, 1000);
-      }
       render();
+      ensureBubbleTimer();
     }
 
     function startMemory() {
@@ -175,10 +191,9 @@
       }
       const card = el(doc, 'div', { className: 'activity-card', style: 'text-align:center;' });
       const top = el(doc, 'div', { className: 'activity-meta' });
-      top.appendChild(el(doc, 'span', { className: 'type-tag' },
-        '🎈 Popped: ' + bubbleState.hits + '/8 · Combo: ' + bubbleState.combo + '🔥' +
-        (bubbleState.relaxed ? ' · 🌿 Relaxed Mode' : ' · ⏱️ ' + bubbleState.timeLeft + 's')
-      ));
+      bubbleMetaEl = el(doc, 'span', { className: 'type-tag' }, formatBubbleMeta(bubbleState));
+      top.appendChild(bubbleMetaEl);
+      ensureBubbleTimer();
 
       const rightCtrl = el(doc, 'div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;' });
       const relaxLabel = el(doc, 'label', { style: 'font-weight:800;font-size:0.88rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer;' });
@@ -359,7 +374,18 @@
       else renderMemoryGame();
     }
 
-    return { render, cleanup: stopTimers };
+    function resetState() {
+      stopTimers();
+      eggState = null;
+      eggFeedback = '';
+      bubbleState = null;
+      bubbleMetaEl = null;
+      bubbleFeedback = '';
+      memoryState = null;
+      memoryFeedback = '';
+    }
+
+    return { render, cleanup: stopTimers, resetState };
   }
 
   function mountRewardsView(container, deps) {

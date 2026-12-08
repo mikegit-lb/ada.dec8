@@ -145,13 +145,19 @@
     return merged;
   }
 
+  function getSafeDefaultStorage() {
+    try {
+      return typeof localStorage !== 'undefined' ? localStorage : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
   function createStore(options) {
     const opts = options || {};
     const data = opts.data || (root.StarWorld && root.StarWorld.DataWordsQuiz) || {};
     const accessories = data.ACCESSORIES || DEFAULT_ACCESSORIES;
-    const storage = opts.storage !== undefined
-      ? opts.storage
-      : (typeof localStorage !== 'undefined' ? localStorage : null);
+    const storage = opts.storage !== undefined ? opts.storage : getSafeDefaultStorage();
 
     let state = createDefaultState();
     if (storage && typeof storage.getItem === 'function') {
@@ -176,7 +182,7 @@
       }
     }
 
-    function reconcileAndNotify(prevBadges, prevAcc) {
+    function reconcileAndNotify(prevBadges, prevAcc, extraMeta) {
       const nextBadges = evaluateBadges(state);
       const nextAcc = getUnlockedAccessories(state.stars, accessories);
       const newlyUnlockedBadges = nextBadges.filter(b => !prevBadges.includes(b));
@@ -184,7 +190,7 @@
       state.unlockedBadges = nextBadges;
       persist();
       const snapshot = cloneState(state);
-      const meta = { newlyUnlockedBadges, newlyUnlockedAccessories };
+      const meta = Object.assign({ newlyUnlockedBadges, newlyUnlockedAccessories, isReset: false }, extraMeta || {});
       for (const fn of listeners) {
         try { fn(snapshot, meta); } catch (_err) { /* isolate listener errors */ }
       }
@@ -337,7 +343,7 @@
         if (storage && typeof storage.removeItem === 'function') {
           try { storage.removeItem(STORAGE_KEY); } catch (_err) { /* ignore */ }
         }
-        reconcileAndNotify([], []);
+        reconcileAndNotify([], [], { isReset: true });
         return cloneState(state);
       }
     };

@@ -54,11 +54,24 @@
         maxlength: '40'
       });
       nameInput.value = profile.name || '';
-      nameInput.addEventListener('change', () => {
+      const linesBox = el(doc, 'div', { className: 'intro-speech-lines' });
+
+      function fillIntroLines(curProfile) {
+        const list = activityLogic.buildAboutMeSentences(curProfile, opts);
+        linesBox.textContent = '';
+        for (const s of list) {
+          linesBox.appendChild(el(doc, 'p', null, s));
+        }
+        return list;
+      }
+
+      nameInput.addEventListener('input', () => {
         store.updateProfile({ name: nameInput.value });
+        fillIntroLines(store.getState().profile);
+      });
+      nameInput.addEventListener('change', () => {
         audio.playSfx('sparkle');
         onMascotSay('Yay! Welcome to Star World, ' + (nameInput.value.trim() || 'Super Star') + '!');
-        render();
       });
       left.appendChild(nameInput);
 
@@ -143,18 +156,15 @@
       right.appendChild(makeMultiSection('🌈 3. My Big Dreams', 'dreams', opts.dreams, 'My dream is to'));
 
       // Live English Intro Card
-      const sentences = activityLogic.buildAboutMeSentences(profile, opts);
+      fillIntroLines(profile);
       const introCard = el(doc, 'div', { className: 'intro-speech-card' });
       introCard.appendChild(el(doc, 'h3', { style: 'margin:0 0 8px;color:#b45309;' }, '🎤 My English Star Intro (Read it together!)'));
-      const linesBox = el(doc, 'div', { className: 'intro-speech-lines' });
-      for (const s of sentences) {
-        linesBox.appendChild(el(doc, 'p', null, s));
-      }
       introCard.appendChild(linesBox);
 
       const speakBtn = el(doc, 'button', { type: 'button', className: 'btn btn-primary', style: 'margin-top:10px;' }, '🔊 Listen to My Intro!');
       speakBtn.addEventListener('click', () => {
-        audio.speak(sentences.join(' '));
+        const latestSentences = activityLogic.buildAboutMeSentences(store.getState().profile, opts);
+        audio.speak(latestSentences.join(' '));
         onMascotSay('Awesome! Now try reading one sentence aloud to your teacher!');
       });
       introCard.appendChild(speakBtn);

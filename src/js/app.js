@@ -17,10 +17,10 @@
 
     const store = stateMod.createStore({ data: dataWordsQuiz });
     const initialPrefs = store.getState().prefs;
-    const audio = audioMod.createAudioController(Object.assign({}, root, {
+    const audio = audioMod.createAudioController(root, {
       muted: initialPrefs.muted,
       slowVoice: initialPrefs.slowVoice
-    }));
+    });
 
     const headerAvatarSlot = d.getElementById('headerAvatarSlot');
     const mascotBubble = d.getElementById('mascotBubble');
@@ -121,6 +121,9 @@
         const badgeEl = d.querySelector('[data-badge-stage="' + k + '"]');
         if (badgeEl) badgeEl.textContent = badgeUpdates[k];
       }
+
+      audio.setMuted(state.prefs.muted);
+      audio.setSlowVoice(state.prefs.slowVoice);
 
       if (btnSlowVoice) {
         btnSlowVoice.setAttribute('aria-pressed', String(state.prefs.slowVoice));
@@ -232,6 +235,13 @@
 
     // Subscribe to store updates for HUD sync and unlock celebrations
     store.subscribe((nextState, meta) => {
+      if (meta && meta.isReset) {
+        for (const key of Object.keys(views)) {
+          if (views[key] && typeof views[key].resetState === 'function') {
+            views[key].resetState();
+          }
+        }
+      }
       syncHud(nextState);
       if (meta.newlyUnlockedBadges.length > 0) {
         audio.playSfx('fanfare');
