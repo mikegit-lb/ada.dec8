@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Star World — PK XD Edition A1 English Quest</title>
+  <link rel="stylesheet" href="src/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Game HUD -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <button type="button" id="headerAvatarSlot" class="avatar-btn" aria-label="Open My Star World & Wardrobe" title="Click to dress up your Star Avatar!"></button>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title">My Star World ✨</h1>
+            <span class="edition-pill">PK XD A1 Quest</span>
+          </div>
+          <p id="mascotBubble" class="mascot-bubble" aria-live="polite">
+            Welcome! Let's customize your Star Avatar and play English games!
+          </p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="hud-stat-group">
+          <span id="hudStars" class="stat-pill stat-stars" aria-label="Total stars">⭐ 0</span>
+          <span id="hudLevel" class="stat-pill stat-level">🌱 New Explorer</span>
+        </div>
+        <div class="hud-btn-group">
+          <button type="button" id="btnSlowVoice" class="hud-toggle" aria-pressed="false" title="Speak English slowly (0.75x)">🐢 Slow</button>
+          <button type="button" id="btnMute" class="hud-toggle" aria-pressed="false" title="Toggle voice and sound effects">🔊 Sound</button>
+          <button type="button" id="btnTeacherMode" class="hud-toggle hud-teacher" aria-pressed="false" title="Toggle 1-on-1 Teacher Class Mode">👩‍🏫 Class Mode</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live 1-on-1 Teacher Mode Bar -->
+    <aside id="teacherBar" class="teacher-bar" hidden aria-label="Teacher Class Mode Controls">
+      <div class="teacher-bar-inner">
+        <span class="teacher-tag">👩‍🏫 1-on-1 Class Mode ON</span>
+        <div class="teacher-actions">
+          <button type="button" id="btnSpeakingStar" class="btn btn-gold btn-sm">🗣️ +3 Speaking Star ⭐</button>
+          <button type="button" id="btnBrainBreak" class="btn btn-mint btn-sm">🎡 Spin Brain Break</button>
+        </div>
+      </div>
+      <div id="brainBreakBox" class="brain-break-box" hidden aria-live="polite"></div>
+    </aside>
+
+    <!-- 8-Stop Adventure Trail Navigation -->
+    <nav id="trailNav" class="trail-nav" aria-label="Lesson Activities">
+      <button type="button" class="trail-tab is-active" data-stage="profile">
+        <span class="tab-icon">🌟</span>
+        <span class="tab-label">All About Me</span>
+        <span class="tab-badge" data-badge-stage="profile">Me!</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="words">
+        <span class="tab-icon">📚</span>
+        <span class="tab-label">Words &amp; Gym</span>
+        <span class="tab-badge" data-badge-stage="words">0/24</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="quiz">
+        <span class="tab-icon">❓</span>
+        <span class="tab-label">Questions</span>
+        <span class="tab-badge" data-badge-stage="quiz">0/20</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="puzzles">
+        <span class="tab-icon">🧩</span>
+        <span class="tab-label">Puzzles</span>
+        <span class="tab-badge" data-badge-stage="puzzles">0/20</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="reading">
+        <span class="tab-icon">📖</span>
+        <span class="tab-label">Reading</span>
+        <span class="tab-badge" data-badge-stage="reading">0/20</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="grammar">
+        <span class="tab-icon">🎮</span>
+        <span class="tab-label">Grammar</span>
+        <span class="tab-badge" data-badge-stage="grammar">0/20</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="wordgames">
+        <span class="tab-icon">🎈</span>
+        <span class="tab-label">Word Games</span>
+        <span class="tab-badge" data-badge-stage="wordgames">3 Fun!</span>
+      </button>
+      <button type="button" class="trail-tab" data-stage="rewards">
+        <span class="tab-icon">🏆</span>
+        <span class="tab-label">My World</span>
+        <span class="tab-badge" data-badge-stage="rewards">0/6</span>
+      </button>
+    </nav>
+
+    <!-- Main Stage Area -->
+    <main class="stage-main">
+      <section id="stage-profile" class="stage-panel is-active" aria-label="All About Me Studio"></section>
+      <section id="stage-words" class="stage-panel" aria-label="Words and Repetitive Vocabulary Gym" hidden></section>
+      <section id="stage-quiz" class="stage-panel" aria-label="Question Quest" hidden></section>
+      <section id="stage-puzzles" class="stage-panel" aria-label="Puzzle Palace" hidden></section>
+      <section id="stage-reading" class="stage-panel" aria-label="Story Corner Reading Comprehension" hidden></section>
+      <section id="stage-grammar" class="stage-panel" aria-label="Grammar Arcade" hidden></section>
+      <section id="stage-wordgames" class="stage-panel" aria-label="Fun Little Word Games" hidden></section>
+      <section id="stage-rewards" class="stage-panel" aria-label="My Star World Wardrobe and Passport" hidden></section>
+    </main>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Ordered classic defer scripts for direct file:// and HTTP compatibility -->
+  <script defer src="src/js/data-words-quiz.js"></script>
+  <script defer src="src/js/data-puzzles-reading.js"></script>
+  <script defer src="src/js/data-grammar.js"></script>
+  <script defer src="src/js/visuals.js"></script>
+  <script defer src="src/js/state.js"></script>
+  <script defer src="src/js/activity-logic.js"></script>
+  <script defer src="src/js/games-logic.js"></script>
+  <script defer src="src/js/audio.js"></script>
+  <script defer src="src/js/ui-profile-words.js"></script>
+  <script defer src="src/js/ui-quiz-puzzles.js"></script>
+  <script defer src="src/js/ui-reading-grammar.js"></script>
+  <script defer src="src/js/ui-wordgames-rewards.js"></script>
+  <script defer src="src/js/app.js"></script>
+</body>
+</html>
